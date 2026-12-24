@@ -22,7 +22,7 @@ SANDBOX_JIRA_PROJECTS = [
         "key": "DEBT",
         "name": "Technical Debt & Architectural Remediation",
         "projectTypeKey": "software",
-        "lead": "Dhruv Patel",
+        "lead": "Demo User",
         "issueTypes": ["Task", "Bug", "Story", "Debt Remediation"],
         "open_issues_count": 18,
         "avatar_url": "https://cdn.iconscout.com/icon/free/png-256/jira-1-569472.png"
@@ -81,13 +81,13 @@ class JiraProvider(IntegrationProvider):
         """Exchanges authorization code for Atlassian Cloud access tokens."""
         if not self.is_live_configured() or code.startswith("jira_mock"):
             return {
-                "access_token": "jira_sandbox_mock_token_88921827491",
+                "access_token": "mock_jira_access_token",
                 "refresh_token": "jira_mock_refresh_token_99182371",
                 "expires_in": 3600,
                 "user": {
                     "id": "atlassian_user_9912",
-                    "name": "Dhruv Patel",
-                    "email": "dhruvsakhare2006@gmail.com",
+                    "name": "Demo User",
+                    "email": "demo@example.com",
                     "site_name": "engineering-hub.atlassian.net",
                     "site_id": "cloud_site_debtscope_prod_01",
                     "avatar_url": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/default-avatar.png"

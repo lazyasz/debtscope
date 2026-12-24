@@ -64,13 +64,13 @@ def test_unverified_email_flag_detected():
 def test_permanent_sub_key_consistency():
     """Even if user's display name or email changes, 'sub' remains the immutable anchor."""
     user1 = verify_google_credential(create_mock_jwt({
-        "email": "dhruv.old@gmail.com",
+        "email": "old.user@example.com",
         "email_verified": True,
         "sub": "unique_google_sub_12345"
     }))
     
     user2 = verify_google_credential(create_mock_jwt({
-        "email": "dhruv.new@gmail.com",
+        "email": "new.user@example.com",
         "email_verified": True,
         "sub": "unique_google_sub_12345"
     }))

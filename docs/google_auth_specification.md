@@ -72,7 +72,7 @@ Content-Type: application/json
 
 ## 5. Automated Verification Test Suite
 
-Tests in [`backend/tests/test_auth_security.py`](file:///C:/Users/dhruv/.gemini/antigravity-ide/scratch/Predictive-Engineering-Intelligence-Platform/backend/tests/test_auth_security.py):
+Tests in [`backend/tests/test_auth_security.py`](../backend/tests/test_auth_security.py):
 - `test_verified_google_user_accepted`: Validates standard verified Google token.
 - `test_unverified_email_flag_detected`: Validates detection of `email_verified: false`.
 - `test_permanent_sub_key_consistency`: Validates `sub` identity anchor consistency across email changes.

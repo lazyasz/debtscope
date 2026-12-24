@@ -1,147 +1,58 @@
-# DebtScope — Predictive Engineering Intelligence Platform
+# DebtScope
 
-[![Python](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-v0.115-009688.svg)](https://fastapi.tiangolo.com/)
-[![React](https://img.shields.io/badge/React-19.0-61DAFB.svg)](https://react.dev/)
-[![Dataset](https://img.shields.io/badge/Dataset-The%20Technical%20Debt%20Dataset%20(PROMISE%20'19)-green.svg)](https://github.com/clowee/The-Technical-Debt-Dataset)
-[![ML](https://img.shields.io/badge/ML%20Benchmark-SZZ%20Real%20Defect%20Lift%20%2B35.2%25-yellow.svg)](ml_engine/)
-[![Quality Gates](https://img.shields.io/badge/Data%20Quality-12%2F12%20Gates%20Passed%20(100%25)-brightgreen.svg)](data_pipeline/)
+A 4-person Project-Based Learning (PBL, 5th semester) platform exploring how teams can prioritize technical debt using defect risk, business impact, and remediation effort rather than static code warnings alone.
 
-An enterprise-grade, Big Data and Machine Learning Decision Intelligence Platform that predicts, evaluates, and prioritizes technical debt refactoring using real empirical software repository histories (**The Technical Debt Dataset** — *Lenarduzzi et al., PROMISE '19*), multi-stage Medallion Lakehouse transformations (Bronze ➔ Silver ➔ Gold), automated data quality validation gates, and interactive enterprise integrations (Live GitHub Scanner, Atlassian Jira Cloud, and Notion Workspaces).
+## My Role
 
----
+- **Team Lead / Coordinator** across a 4-member team (`docs/GROUP_CONTRIBUTION_MATRIX.md`).
+- Defined the cross-team handoff contract connecting four independent tracks: data pipeline, defect-risk modeling, prioritization backend, and web dashboard.
+- Owned milestone alignment, documentation structure, review mapping (`docs/PRESENTATION_MAPPING.md`), and the scoring/prioritization scope.
 
-## 🏛️ System Architecture
+> **Role note:** This repository reflects a 4-person team project. I am presenting it from a Project Management and delivery perspective—covering scoping, coordination, ownership contracts, and review alignment—rather than as a software engineering showcase.
 
-```
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │                         BRONZE LAYER (Raw Parquet)                          │
- │  10 Tables · 2,933,680 Total Raw Records · 132.8 MB Parquet Partitions      │
- └──────────────────────────────────────┬──────────────────────────────────────┘
-                                        │
-                                        ▼
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │                    SILVER LAYER (Cleaned, Typed, Unified)                   │
- │  • repositories (31 rows)            • commits (153,994 rows)               │
- │  • commit_file_changes (1,037,222)   • szz_defects (52,428 rows)            │
- │  • jira_issues (61,402 rows)         • sonar_analysis_bridge (66,712 rows)  │
- │  • sonar_measures (66,711 rows)      • technical_debt_issues (1,024,614)    │
- │  • refactorings (362,253 rows)                                              │
- └──────────────────────────────────────┬──────────────────────────────────────┘
-                                        │
-                                        ▼
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │                    GOLD LAYER (ML Features & Analytics)                     │
- │  • engineering_features: 1,037,222 file-commit rows (Real SZZ fault target) │
- │  • project_health_summary: 31 Apache project time-series health metrics     │
- │  • developer_analytics: 1,854 developers (churn, faults, refactorings)      │
- └─────────────────────────────────────────────────────────────────────────────┘
-```
+## Problem and Scope
 
----
+Static analysis tools flag thousands of code issues without helping a team decide which ones actually matter this sprint. DebtScope splits the problem into four tracks:
 
-## 🛡️ Automated Data Quality Gates (100% Pass Rate)
+1. **Data pipeline (`data_pipeline/`):** Ingests and cleans repository history using a Bronze/Silver/Gold lakehouse layout with data quality checks.
+2. **Risk model (`ml_engine/`):** Estimates defect probability and exposes factor explanations.
+3. **Decision engine (`backend/`):** Combines risk, business impact, urgency, and effort into a ranked priority score and quadrant matrix.
+4. **Dashboard (`frontend/`):** Displays prioritized debt items, project health summaries, and simulated what-if views.
 
-Validation gates run automatically between each Medallion lakehouse transition:
-- `no_null_file_paths`: 0 null/empty paths across 1,037,222 records
-- `churn_non_negative`: 0 negative code churn values
-- `no_duplicate_commit_files`: 0 duplicate modifications
-- `valid_szz_fault_inducing_hashes`: 52,428 verified SZZ fault links
-- `unique_jira_issue_keys`: 61,402 distinct closed tickets
-- `real_target_fault_count_valid`: 191,333 defect inductions recorded; 0 invalid counts
-- `zero_synthetic_target_leakage`: 0 artificial target formula leakage columns
+The primary empirical dataset referenced in documentation is *The Technical Debt Dataset* (Lenarduzzi et al., PROMISE '19). Sandbox/demo modes use synthetic or mock integrations so reviewers do not need live third-party credentials.
 
-Audit logs are recorded to SQLite and Parquet (`data/lakehouse/audit/data_quality_audit.parquet`) and surfaced in the frontend [`/data-quality`](frontend/src/pages/DataQuality.jsx) dashboard.
+## Key Management Artifacts
 
----
+- [Project Case Study](docs/case-study.md) — Problem framing, track coordination, trade-offs, and retrospective.
+- [Group Contribution Matrix](docs/GROUP_CONTRIBUTION_MATRIX.md) — Subsystem ownership, inter-member contracts, and deliverables checklist.
+- [Presentation Mapping](docs/PRESENTATION_MAPPING.md) — Slide-to-module review plan across all four team members.
+- [Architecture Overview](docs/ARCHITECTURE_MASTER.md) · [API Contract](docs/API_CONTRACT.md) · [Data Schema](docs/DATA_SCHEMA.md)
+- [ML Model Specification](docs/ML_MODEL_SPECIFICATION.md) · [Scoring Formula](docs/MATHEMATICAL_FORMULA.md) · [Google Auth Spec](docs/google_auth_specification.md)
 
-## 🤖 Real Empirical ML Defect Benchmarks
+## Repository Structure
 
-All models are trained against **real historical fault outcomes from SZZ fault-inducing commits**:
-
-```
-                        EMPIRICAL PERFORMANCE COMPARISON
-┌─────────────────────────────────────────────────────────────────────────────┐
-│ 1. SZZ Fault Count Regression (1.03M rows)                                  │
-│    • Dummy Baseline (Predict Mean):   MAE = 7.3100 | RMSE = 20.4765 | R² = 0.0000 │
-│    • Random Forest Regressor:         MAE = 4.7385 | RMSE = 15.6845 | R² = 0.4133 │
-│    • 5-Fold Cross Validation R²:      0.3979 ± 0.0106                       │
-│    • Lift over Dummy Baseline:        +35.18% Error Reduction               │
-│    • Top Predictors: author_experience (42.2%), refactoring_count (20.1%)   │
-├─────────────────────────────────────────────────────────────────────────────┤
-│ 2. NASA PROMISE Binary Defect Benchmarks                                    │
-│    • NASA JM1 (10,885 modules):       ROC-AUC = 0.7332 | Accuracy = 81.17%  │
-│    • NASA PC1 (1,109 modules):        ROC-AUC = 0.8754 | Accuracy = 93.69%  │
-└─────────────────────────────────────────────────────────────────────────────┘
+```text
+debtscope/
+├── backend/          FastAPI service, prioritization logic, tests, .env.example
+├── data_pipeline/    Ingestion and Medallion transformation scripts
+├── docs/             Case study, team matrix, architecture and API specs
+├── frontend/         React + Vite dashboard UI
+├── members/          Per-member module summaries and review notes
+├── ml_engine/        Model training and explainability scripts
+└── scripts/          Local launchers and packaging scripts
 ```
 
----
+## Local Setup (Reference)
 
-## 📁 Repository Structure
+Copy `backend/.env.example` to `backend/.env` before running with custom settings. Never commit real credentials.
 
-```
-Predictive-Engineering-Intelligence-Platform/
-├── data_pipeline/              # Medallion Lakehouse ETL (Bronze -> Silver -> Gold)
-│   └── src/data_pipeline/
-│       ├── medallion_pipeline.py  # Parquet / Delta lakehouse transformer
-│       └── quality_gates.py       # Automated Data Quality validation framework
-├── ml_engine/                  # Real empirical defect prediction & training
-│   ├── models/                 # Model artifacts & metrics reports
-│   └── src/ml_engine/
-│       └── train_on_real_data.py  # Model trainer with Dummy baseline comparisons
-├── backend/                    # FastAPI Decision Engine & REST API
-│   ├── api/                    # Modular API routers (repositories, lakehouse, priorities, integrations)
-│   ├── database/               # SQLAlchemy models & connection pools
-│   └── services/               # Repo scanner, Jira, Notion, Priority engine
-├── frontend/                   # React 19 + Vite Executive UI (Lustrous Moss Bento)
-│   └── src/
-│       ├── pages/              # Dashboard, Priorities, Hotspots, Predictions, DataQuality, Copilot
-│       └── components/         # Modals (ScanRepoModal, JiraExportModal, NotionSyncModal, AuthModal)
-├── .github/workflows/          # GitHub Actions CI/CD with nightly cron
-│   └── ci-cd.yml
-├── Dockerfile                  # Production container definition
-├── render.yaml                 # Render.com backend blueprint
-└── requirements.txt            # Consolidated Python dependencies
-```
-
----
-
-## 🚀 Quickstart
-
-### 1. Install Dependencies
 ```bash
-# Backend dependencies
+# Backend
 pip install -r requirements.txt
-
-# Frontend dependencies
-cd frontend
-npm install
-cd ..
-```
-
-### 2. Run Full Stack Locally
-```bash
-# Terminal 1: FastAPI Backend
 uvicorn backend.main:app --reload --port 8000
 
-# Terminal 2: React Frontend
-cd frontend
-npm run dev
+# Frontend
+cd frontend && npm install && npm run dev
 ```
 
-Visit **http://localhost:5173** to view the live dashboard.
-
----
-
-## ☁️ Live Cloud Deployment
-
-### Backend on Render
-1. Connect this repository to **Render.com**.
-2. Deploy using the included `render.yaml` Blueprint or Dockerfile.
-3. Set environment variables in Render Dashboard (`FRONTEND_URL`, `JWT_SECRET`, and optional `JIRA_API_TOKEN` / `NOTION_API_KEY` / `R2_ACCESS_KEY_ID`).
-
-### Frontend on Vercel
-1. Import `frontend/` to **Vercel**.
-2. Framework Preset: **Vite**.
-3. Build Command: `npm run build`, Output Directory: `dist`.
-4. Set Environment Variable: `VITE_API_BASE_URL=https://<your-render-backend-url>`.
+Windows helper scripts live under `scripts/` (`scripts/run_project.bat` and `scripts/run_project.ps1`).

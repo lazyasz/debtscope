@@ -74,15 +74,15 @@ class NotionProvider(IntegrationProvider):
         """Exchanges authorization code for Notion Workspace token."""
         if not self.is_live_configured() or code.startswith("notion_mock"):
             return {
-                "access_token": "secret_notion_sandbox_mock_token_7781263",
+                "access_token": "mock_notion_access_token",
                 "workspace_id": "ws_notion_debtscope_core",
                 "workspace_name": "DebtScope Engineering Workspace",
                 "workspace_icon": "🌿",
                 "bot_id": "bot_pei_intelligence_01",
                 "user": {
                     "id": "notion_user_dhruv_01",
-                    "name": "Dhruv Patel",
-                    "email": "dhruvsakhare2006@gmail.com",
+                    "name": "Demo User",
+                    "email": "demo@example.com",
                     "avatar_url": "https://notion.so/images/avatars/default.png"
                 }
             }

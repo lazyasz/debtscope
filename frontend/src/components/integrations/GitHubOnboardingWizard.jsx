@@ -233,7 +233,7 @@ export default function GitHubOnboardingWizard({ isOpen, onClose, onComplete, in
                     <span className="text-sm font-bold text-[#161e10]">Dhruv Patel</span>
                     <span className="px-2 py-0.2 rounded-full bg-[#e8f1db] text-[#2d3f16] text-[10px] font-mono font-bold">Connected</span>
                   </div>
-                  <p className="text-xs text-[#75786d]">dhruvsakhare2006@gmail.com · 38 Public Repos</p>
+                  <p className="text-xs text-[#75786d]">demo@example.com · 38 Public Repos</p>
                 </div>
               </div>
 

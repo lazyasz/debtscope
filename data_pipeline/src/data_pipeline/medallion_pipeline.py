@@ -19,8 +19,6 @@ from typing import Dict, Any, List, Tuple, Optional
 class MedallionPipeline:
     def __init__(self, db_path: str = "external_dataset/td_V2.db", lakehouse_root: str = "data/lakehouse"):
         # Fallback to downloads if external_dataset doesn't exist
-        if not os.path.exists(db_path) and os.path.exists(r"C:\Users\dhruv\Downloads\td_V2.db"):
-            db_path = r"C:\Users\dhruv\Downloads\td_V2.db"
             
         self.db_path = db_path
         self.lakehouse_root = lakehouse_root

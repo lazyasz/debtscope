@@ -48,4 +48,4 @@
 - [x] **Member 2 ML Engine**: Random Forest model with $R^2 = 0.9885$, cross-validated, feature importance explainability, and inference API.
 - [x] **Member 3 Decision Platform**: 5-dimensional prioritization formula, FastAPI REST endpoints, SQLite ORM models, and Swagger UI.
 - [x] **Member 4 React Dashboard**: 6 interactive pages (Dashboard, Technical Debt, Predictions, Priorities, Hotspots, File Intelligence, Copilot).
-- [x] **Unified Integration**: 1-Click launcher (`run_project.bat` / `.ps1`), automated database seeder (`seed_integrated_pipeline.py`), and submission packager (`package_submission.py`).
+- [x] **Unified Integration**: 1-Click launcher (`scripts/run_project.bat` / `scripts/run_project.ps1`), automated database seeder (`seed_integrated_pipeline.py`), and submission packager (`scripts/package_submission.py`).
