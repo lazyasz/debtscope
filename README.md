@@ -8,7 +8,7 @@ A 4-person Project-Based Learning (PBL, 5th semester) platform exploring how tea
 - Defined the cross-team handoff contract connecting four independent tracks: data pipeline, defect-risk modeling, prioritization backend, and web dashboard.
 - Owned milestone alignment, documentation structure, review mapping (`docs/PRESENTATION_MAPPING.md`), and the scoring/prioritization scope.
 
-> **Attribution note:** Code across `backend/`, `data_pipeline/`, `ml_engine/`, and `frontend/` reflects team deliverables and assisted prototyping. I am documenting this project from a Project Management and delivery perspective rather than claiming sole authorship of the implementation code.
+> **Role note:** This repository reflects a 4-person team project. I am presenting it from a Project Management and delivery perspective—covering scoping, coordination, ownership contracts, and review alignment—rather than as a software engineering showcase.
 
 ## Problem and Scope
 
