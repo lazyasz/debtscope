@@ -12,7 +12,7 @@ export function AuthProvider({ children }) {
     return {
       id: 'usr_lead_01',
       name: 'Dhruv Sakhare',
-      email: 'dhruvsakhare2006@gmail.com',
+      email: 'demo.lead@example.com',
       avatar: 'https://ui-avatars.com/api/?name=Dhruv+Sakhare&background=43562b&color=ffffff&size=120',
       role: 'Lead Architect',
       role_code: 'lead_architect',

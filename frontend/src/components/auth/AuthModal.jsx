@@ -16,35 +16,35 @@ export default function AuthModal() {
   const [showConfig, setShowConfig] = useState(false);
   const googleBtnRef = useRef(null);
 
-  // Accounts detected or configured (including the user's accounts from the screenshot)
+  // Accounts detected or configured (demo profiles for local testing)
   const savedGoogleAccounts = [
     {
       name: 'Dhruv Sakhare',
-      email: 'dhruvsakhare2006@gmail.com',
+      email: 'demo.lead@example.com',
       avatar: 'https://ui-avatars.com/api/?name=Dhruv+Sakhare&background=1e293b&color=ffffff&size=96',
       badge: 'D'
     },
     {
       name: 'Kakashi Sakhare',
-      email: 'sakharekakashi@gmail.com',
+      email: 'demo.member1@example.com',
       avatar: 'https://ui-avatars.com/api/?name=Kakashi+Sakhare&background=6b21a8&color=ffffff&size=96',
       badge: 'K'
     },
     {
       name: 'Aditya Dhamdhere',
-      email: 'spideythehero007@gmail.com',
+      email: 'demo.member2@example.com',
       avatar: 'https://ui-avatars.com/api/?name=Aditya+Dhamdhere&background=0369a1&color=ffffff&size=96',
       badge: 'A'
     },
     {
-      name: 'D ruv Sakhare',
-      email: 'sakharedruv@gmail.com',
-      avatar: 'https://ui-avatars.com/api/?name=D+ruv+Sakhare&background=78350f&color=ffffff&size=96',
+      name: 'Demo User',
+      email: 'demo.member3@example.com',
+      avatar: 'https://ui-avatars.com/api/?name=Demo+User&background=78350f&color=ffffff&size=96',
       badge: 'D'
     },
     {
       name: 'Ashwin Gaikwad',
-      email: 'asgaikwad224@gmail.com',
+      email: 'demo.member4@example.com',
       avatar: 'https://ui-avatars.com/api/?name=Ashwin+Gaikwad&background=374151&color=ffffff&size=96',
       badge: 'A'
     },
@@ -56,7 +56,7 @@ export default function AuthModal() {
     },
     {
       name: 'Adesh Patankar',
-      email: 'adeshpatankar0512@gmail.com',
+      email: 'demo.member5@example.com',
       avatar: 'https://ui-avatars.com/api/?name=Adesh+Patankar&background=c2410c&color=ffffff&size=96',
       badge: 'A'
     }
@@ -301,7 +301,7 @@ export default function AuthModal() {
                   <input
                     type="email"
                     required
-                    placeholder="name@gmail.com"
+                    placeholder="name@example.com"
                     value={customEmail}
                     onChange={(e) => setCustomEmail(e.target.value)}
                     className="px-3 py-2 bg-[#1f1f1f] border border-[#444746] rounded-xl text-xs text-[#e3e3e3] focus:outline-none focus:border-[#a8c7fa]"

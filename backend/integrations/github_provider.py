@@ -135,15 +135,15 @@ class GitHubProvider(IntegrationProvider):
         """Exchanges GitHub code for access token or returns mock identity in sandbox."""
         if not self.is_live_configured() or code.startswith("gh_mock"):
             return {
-                "access_token": "ghp_sandbox_mock_token_482819238472918",
+                "access_token": "mock_sandbox_access_token",
                 "refresh_token": None,
                 "expires_in": 2592000,
                 "scopes": "repo,read:org,read:user",
                 "user": {
                     "id": "18942011",
-                    "login": "dhruv-architect",
-                    "name": "Dhruv Patel",
-                    "email": "dhruvsakhare2006@gmail.com",
+                    "login": "demo-user",
+                    "name": "Demo User",
+                    "email": "demo@example.com",
                     "avatar_url": "https://avatars.githubusercontent.com/u/18942011?v=4",
                     "company": "DebtScope Architecture Labs",
                     "public_repos": 38
@@ -237,7 +237,7 @@ class GitHubProvider(IntegrationProvider):
             return {"repositories": repos, "total_count": len(repos), "source": "sandbox_catalog"}
 
         raw_token = TokenSecurity.decrypt(connection.access_token_enc)
-        if not raw_token or raw_token.startswith("ghp_sandbox"):
+        if not raw_token or raw_token.startswith("mock_sandbox"):
             repos = SANDBOX_GITHUB_REPOSITORIES
             if query:
                 q = query.lower()

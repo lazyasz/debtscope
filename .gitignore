@@ -27,3 +27,7 @@ data/lakehouse/silver/
 .DS_Store
 Thumbs.db
 
+# Local tooling & build output
+.agents/
+frontend/dist/
+dist/
